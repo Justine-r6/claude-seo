@@ -1,0 +1,132 @@
+/* Albus – Base styles pour le template vierge */
+
+/* ── Reset minimal ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Variables ── */
+:root {
+  --albus-primary:   #1a1a2e;   /* bleu nuit */
+  --albus-accent:    #e94560;   /* rouge Albus */
+  --albus-bg:        #ffffff;
+  --albus-footer-bg: #f5f5f5;
+  --albus-text:      #333333;
+  --albus-text-muted:#666666;
+  --albus-header-h:  72px;
+  --albus-max-width: 1200px;
+  --albus-radius:    4px;
+  --font-base:       "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ── Layout global ── */
+body.albus-page {
+  font-family: var(--font-base);
+  color: var(--albus-text);
+  background: var(--albus-bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.albus-main {
+  flex: 1 0 auto;
+}
+
+/* ═══════════════════════════════════════════
+   HEADER
+═══════════════════════════════════════════ */
+.albus-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--albus-primary);
+  height: var(--albus-header-h);
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+}
+
+.albus-header__inner {
+  max-width: var(--albus-max-width);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+}
+
+.albus-header__logo-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.albus-header__logo {
+  height: 40px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+.albus-footer {
+  flex-shrink: 0;
+  background: var(--albus-footer-bg);
+  border-top: 1px solid #e0e0e0;
+  padding: 24px 0;
+}
+
+.albus-footer__inner {
+  max-width: var(--albus-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.albus-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.albus-footer__link {
+  font-size: 13px;
+  color: var(--albus-text-muted);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.albus-footer__link:hover,
+.albus-footer__link:focus {
+  color: var(--albus-primary);
+  text-decoration: underline;
+}
+
+.albus-footer__sep {
+  color: #cccccc;
+  font-size: 13px;
+  user-select: none;
+}
+
+.albus-footer__copy {
+  font-size: 12px;
+  color: #999999;
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 600px) {
+  .albus-footer__sep { display: none; }
+
+  .albus-footer__nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
