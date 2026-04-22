@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="{{ html_lang }}" {{ html_lang_dir }}>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ content.html_title }}</title>
+  <meta name="description" content="{{ content.meta_description }}">
+
+  <!-- Outfit (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       AMULYA — Police custom (titres)
+       IMPORTANT : Uploadez vos fichiers de police
+       dans HubSpot > Gestionnaire de fichiers > fonts/
+       puis remplacez les URLs ci-dessous.
+    ============================================= */
+    @font-face {
+      font-family: 'Amulya';
+      src: url('https://[VOTRE-PORTAIL].hubspotpagebuilder.com/hs-fs/hubfs/fonts/Amulya-Medium.woff2') format('woff2'),
+           url('https://[VOTRE-PORTAIL].hubspotpagebuilder.com/hs-fs/hubfs/fonts/Amulya-Medium.woff') format('woff');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    /* =============================================
+       VARIABLES — Charte graphique
+    ============================================= */
+    :root {
+      /* Couleurs principales */
+      --prussian-blue:  #02283B;
+      --indigo-dye:     #034363;
+      --process-cyan:   #09B5CC;
+      --light-cyan:     #C4F6FD;
+      --bittersweet:    #FF7865;
+      --misty-rose:     #FFDBD6;
+      --lemonade:       #F3FF52;
+      --light-lemon:    #FAFFB3;
+      --white:          #FFFFFF;
+
+      /* Typographie */
+      --font-heading: 'Amulya', Georgia, serif;
+      --font-body:    'Outfit', system-ui, sans-serif;
+
+      /* Espacements */
+      --container-width: 1200px;
+      --header-height:   72px;
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--prussian-blue);
+      background-color: var(--white);
+    }
+
+    img, svg { display: block; max-width: 100%; height: auto; }
+
+    a {
+      color: var(--process-cyan);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: var(--prussian-blue); }
+
+    /* =============================================
+       TYPOGRAPHIE
+    ============================================= */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--prussian-blue);
+    }
+
+    h1 { font-size: clamp(2rem,    5vw,  3.5rem); }
+    h2 { font-size: clamp(1.625rem, 3.5vw, 2.75rem); }
+    h3 { font-size: clamp(1.25rem,  2.5vw, 2rem); }
+    h4 { font-size: 1.5rem; }
+    h5 { font-size: 1.25rem; }
+    h6 { font-size: 1rem; }
+
+    p  { color: var(--indigo-dye); margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* =============================================
+       BOUTONS
+    ============================================= */
+    .btn,
+    .hs-button {
+      display: inline-block;
+      padding: 0.75rem 1.875rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Primaire — Cyan sur fond blanc */
+    .btn-primary,
+    .hs-button {
+      background-color: var(--process-cyan);
+      color: var(--white);
+      border-color: var(--process-cyan);
+    }
+    .btn-primary:hover,
+    .hs-button:hover {
+      background-color: var(--indigo-dye);
+      border-color: var(--indigo-dye);
+      color: var(--white);
+    }
+
+    /* Secondaire — contour Prussian Blue */
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--prussian-blue);
+      border-color: var(--prussian-blue);
+    }
+    .btn-secondary:hover {
+      background-color: var(--prussian-blue);
+      color: var(--white);
+    }
+
+    /* Accent — Bittersweet */
+    .btn-accent {
+      background-color: var(--bittersweet);
+      color: var(--white);
+      border-color: var(--bittersweet);
+    }
+    .btn-accent:hover {
+      background-color: var(--prussian-blue);
+      border-color: var(--prussian-blue);
+      color: var(--white);
+    }
+
+    /* =============================================
+       UTILITAIRES
+    ============================================= */
+    .container {
+      max-width: var(--container-width);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+
+    /* =============================================
+       HEADER
+    ============================================= */
+    .site-header {
+      width: 100%;
+      background-color: var(--prussian-blue);
+      padding: 0 2rem;
+    }
+
+    .header-inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      height: var(--header-height);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .header-logo {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Cible le module linked_image HubSpot */
+    .header-logo .hs_cos_wrapper img {
+      max-height: 44px;
+      width: auto;
+    }
+
+    /* =============================================
+       CONTENU PRINCIPAL
+    ============================================= */
+    .page-main {
+      min-height: 60vh;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    .site-footer {
+      background-color: var(--prussian-blue);
+      padding: 2rem;
+    }
+
+    .footer-inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo .hs_cos_wrapper img {
+      max-height: 36px;
+      width: auto;
+    }
+
+    .footer-copy,
+    .footer-copy p {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      color: var(--light-cyan);
+      margin-bottom: 0;
+    }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 768px) {
+      :root { --header-height: 60px; }
+
+      .header-inner { padding: 0; }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+  </style>
+
+  {{ standard_header_includes }}
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER
+  ============================================================ -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <div class="header-logo">
+        {% module "header_logo"
+           path="@hubspot/linked_image",
+           label="Logo header"
+        %}
+      </div>
+
+    </div>
+  </header>
+  <!-- /HEADER -->
+
+
+  <!-- ============================================================
+       CONTENU PRINCIPAL — Zone drag & drop
+       Ajoutez vos sections et modules depuis l'éditeur HubSpot
+  ============================================================ -->
+  <main class="page-main">
+    {% dnd_area "main_content" label="Contenu de la page" %}
+    {% end_dnd_area %}
+  </main>
+  <!-- /CONTENU -->
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+
+      <div class="footer-logo">
+        {% module "footer_logo"
+           path="@hubspot/linked_image",
+           label="Logo footer"
+        %}
+      </div>
+
+      <div class="footer-copy">
+        {% module "footer_text"
+           path="@hubspot/rich_text",
+           label="Texte footer",
+           html="<p>© 2025 Votre Entreprise. Tous droits réservés.</p>"
+        %}
+      </div>
+
+    </div>
+  </footer>
+  <!-- /FOOTER -->
+
+  {{ standard_footer_includes }}
+</body>
+</html>
